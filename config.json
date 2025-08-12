@@ -1,0 +1,76 @@
+{
+  "websites": [
+    {
+      "url": "https://www.haremaltin.com/",
+      "title": "Harem Altin",
+      "elements": [
+        {
+          "key": "once",
+          "xpath": "//*[@id='alis__ONS']",
+          "displayTitle": "Once Price",
+          "formula": "once * 1000"
+        },
+        {
+          "key": "KG",
+          "xpath": "//span[@id='alis__USDKG']",
+          "displayTitle": "KG Price",
+          "formula": "KG * 1000"
+        },
+        {
+          "key": "difference",
+          "xpath": "",
+          "displayTitle": "Price Difference",
+          "formula": "KG * 1000 - (once * 31990)"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hakanaltin.com/",
+      "title": "Hakan Altin",
+      "elements": [
+        {
+          "key": "once",
+          "xpath": "//*[@id='span_bid_450']",
+          "displayTitle": "Once Price",
+          "formula": "once * 1000"
+        },
+        {
+          "key": "KG",
+          "xpath": "//*[@id='span_bid_124']",
+          "displayTitle": "KG Price",
+          "formula": "KG"
+        },
+        {
+          "key": "difference",
+          "xpath": "",
+          "displayTitle": "Price Difference",
+          "formula": "KG  - (once * 31990)"
+        }
+      ]
+    },
+    {
+      "url": "https://m.netdania.com/commodities",
+      "title": "Netdania",
+      "elements": [
+        {
+          "key": "once",
+          "xpath": "//*[@id='recid-1-f6']",
+          "displayTitle": "Gold Once",
+          "formula": ""
+        },
+        {
+          "key": "silver",
+          "xpath": "//*[@id='recid-2-f6']",
+          "displayTitle": "Silver Once",
+          "formula": ""
+        },
+        {
+          "key": "difference",
+          "xpath": "",
+          "displayTitle": "Price Difference",
+          "formula": ""
+        }
+      ]
+    }
+  ]
+}
