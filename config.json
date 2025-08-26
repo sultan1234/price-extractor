@@ -1,76 +1,127 @@
 {
   "websites": [
     {
-      "url": "https://www.haremaltin.com/",
+      "elements": [
+        {
+          "displayTitle": "Once Price",
+          "formula": "once * 1000",
+          "key": "once",
+          "xpath": "//*[@id='alis__ONS']"
+        },
+        {
+          "displayTitle": "KG Price",
+          "formula": "KG * 1000",
+          "key": "KG",
+          "xpath": "//span[@id='alis__USDKG']"
+        },
+        {
+          "displayTitle": "Premium",
+          "formula": "KG * 1000 - (once * 31990)",
+          "key": "difference",
+          "xpath": ""
+        },
+        {
+          "displayTitle": "KG sell",
+          "formula": "sell * 1000",
+          "key": "sell",
+          "xpath": "//*[@id='satis__USDKG']"
+        },
+        {
+          "displayTitle": "Premium Sell",
+          "formula": "sell * 1000 - (once * 31990)",
+          "key": "premium",
+          "xpath": "//*[@id='satis__USDKG']"
+        }
+      ],
+      "saveHistory": true,
       "title": "Harem Altin",
-      "elements": [
-        {
-          "key": "once",
-          "xpath": "//*[@id='alis__ONS']",
-          "displayTitle": "Once Price",
-          "formula": "once * 1000"
-        },
-        {
-          "key": "KG",
-          "xpath": "//span[@id='alis__USDKG']",
-          "displayTitle": "KG Price",
-          "formula": "KG * 1000"
-        },
-        {
-          "key": "difference",
-          "xpath": "",
-          "displayTitle": "Price Difference",
-          "formula": "KG * 1000 - (once * 31990)"
-        }
-      ]
+      "url": "https://www.haremaltin.com/"
     },
     {
-      "url": "https://www.hakanaltin.com/",
+      "elements": [
+        {
+          "displayTitle": "Once Price",
+          "formula": "once * 1000",
+          "key": "once",
+          "xpath": "//*[@id='span_bid_450']"
+        },
+        {
+          "displayTitle": "KG Price",
+          "formula": "KG",
+          "key": "KG",
+          "xpath": "//*[@id='span_bid_124']"
+        },
+        {
+          "displayTitle": "Premium",
+          "formula": "KG  - (once * 31990)",
+          "key": "difference",
+          "xpath": ""
+        },
+        {
+          "displayTitle": "KG sell",
+          "formula": "",
+          "key": "sell",
+          "xpath": "//*[@id='span_ask_124']"
+        },
+        {
+          "displayTitle": "Premium sell",
+          "formula": "sell  - (once * 31990)",
+          "key": "premium",
+          "xpath": "//*[@id='span_ask_124']"
+        }
+      ],
+      "saveHistory": true,
       "title": "Hakan Altin",
-      "elements": [
-        {
-          "key": "once",
-          "xpath": "//*[@id='span_bid_450']",
-          "displayTitle": "Once Price",
-          "formula": "once * 1000"
-        },
-        {
-          "key": "KG",
-          "xpath": "//*[@id='span_bid_124']",
-          "displayTitle": "KG Price",
-          "formula": "KG"
-        },
-        {
-          "key": "difference",
-          "xpath": "",
-          "displayTitle": "Price Difference",
-          "formula": "KG  - (once * 31990)"
-        }
-      ]
+      "url": "https://www.hakanaltin.com/"
     },
     {
-      "url": "https://m.netdania.com/commodities",
-      "title": "Netdania",
       "elements": [
         {
+          "displayTitle": "Gold Future",
+          "formula": "",
           "key": "once",
-          "xpath": "//*[@id='recid-1-f6']",
-          "displayTitle": "Gold Once",
-          "formula": ""
+          "xpath": "//*[@id='29362413_last_8830']"
         },
         {
-          "key": "silver",
-          "xpath": "//*[@id='recid-2-f6']",
-          "displayTitle": "Silver Once",
-          "formula": ""
+          "displayTitle": "Ruble",
+          "formula": "",
+          "key": "ruble",
+          "xpath": "//*[@id='29362413_last_2186']"
         },
         {
-          "key": "difference",
-          "xpath": "",
-          "displayTitle": "Price Difference",
-          "formula": ""
+          "displayTitle": "Euro",
+          "formula": "euro * 100",
+          "key": "euro",
+          "xpath": "//*[@id='29362413_last_1']"
+        },
+        {
+          "displayTitle": "Try",
+          "formula": "",
+          "key": "try",
+          "xpath": "//*[@id='29362413_last_18']"
+        },
+        {
+          "displayTitle": "Silver",
+          "formula": "",
+          "key": "Silver",
+          "xpath": "//*[@id='29362413_last_69']"
+        },
+        {
+          "displayTitle": "USD Index",
+          "formula": "",
+          "key": "DXY",
+          "xpath": "//*[@id='29362413_last_8827']"
+        },
+        {
+          "displayTitle": "BitCoin",
+          "formula": "",
+          "key": "bitcoin",
+          "xpath": "//*[@id='29362413_last_945629']"
         }
-      ]
+      ],
+      "saveHistory": true,
+      "title": "Investing",
+      "url": "https://sa.investing.com/portfolio/?portfolioID=ZWJkPjZjMmgxZW9nZDZmZw%3D%3D"
     }
   ]
 }

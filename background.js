@@ -2,6 +2,42 @@ let extractedValues = {};
 let lastUpdateTime = null;
 let openTabs = new Set();
 
+function sanitizeFileName(name) {
+  return name.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
+}
+
+function formatTimestamp(date) {
+  return date.toISOString().replace('T', ' ').slice(0, 19);
+}
+
+async function saveHistoricalData(website, values) {
+  if (!website.saveHistory || !values) return;
+  
+  const timestamp = new Date();
+  const storageKey = `history_${sanitizeFileName(website.title)}`;
+  
+  const { [storageKey]: existingData } = await chrome.storage.local.get(storageKey);
+  const history = existingData || [];
+  
+  const record = {
+    timestamp: formatTimestamp(timestamp),
+    ...Object.fromEntries(
+      website.elements
+        .filter(element => values[element.key])
+        .map(element => [element.displayTitle, values[element.key].value])
+    )
+  };
+  
+  history.push(record);
+  
+  // Keep only last 1000 records to prevent storage bloat
+  if (history.length > 1000) {
+    history.splice(0, history.length - 1000);
+  }
+  
+  await chrome.storage.local.set({ [storageKey]: history });
+}
+
 // Function to update open tabs list
 async function updateOpenTabs() {
   const tabs = await chrome.tabs.query({});
@@ -183,6 +219,9 @@ async function extractElements(tabId, url) {
 
       extractedValues[website.url] = processedValues;
       lastUpdateTime = new Date().toLocaleString();
+      
+      // Save historical data if enabled
+      await saveHistoricalData(website, processedValues);
     } catch (error) {
       console.error('Error extracting elements:', error);
     }

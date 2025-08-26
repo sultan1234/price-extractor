@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Element Value Extractor</title>
+  <title>Price Extractor</title>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <style>
     :root {
@@ -29,25 +29,28 @@
     }
 
     body {
-      width: 600px;
-      padding: 10px;
+      width: fit-content;
+      min-width: 500px;
+      max-width: 1000px;
+      padding: 6px;
       font-family: Arial, sans-serif;
+      font-size: 13px;
       background-color: var(--bg-color);
       color: var(--text-color);
     }
 
     .tabs {
       display: flex;
-      margin-bottom: 15px;
-      border-bottom: 2px solid var(--tab-border);
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--tab-border);
     }
 
     .tab {
-      padding: 8px 16px;
+      padding: 4px 12px;
       cursor: pointer;
       border: none;
       background: none;
-      font-size: 14px;
+      font-size: 12px;
       color: var(--tab-inactive);
     }
 
@@ -61,8 +64,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 15px;
-      padding-bottom: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -135,8 +138,8 @@
     .toggle-switch {
       position: relative;
       display: inline-block;
-      width: 40px;
-      height: 20px;
+      width: 34px;
+      height: 16px;
     }
 
     .toggle-switch input {
@@ -160,8 +163,8 @@
     .toggle-slider:before {
       position: absolute;
       content: "";
-      height: 16px;
-      width: 16px;
+      height: 12px;
+      width: 12px;
       left: 2px;
       bottom: 2px;
       background-color: white;
@@ -174,7 +177,7 @@
     }
 
     input:checked + .toggle-slider:before {
-      transform: translateX(20px);
+      transform: translateX(18px);
     }
 
     .interval-input {
@@ -186,15 +189,17 @@
     }
 
     .website-container {
-      margin-bottom: 15px;
-      padding: 10px;
+      padding: 6px;
       border: 1px solid var(--border-color);
-      border-radius: 5px;
+      border-radius: 4px;
       background-color: var(--bg-color);
       transition: opacity 0.3s ease;
-      display: inline-block;
-      margin-left: 15px;
-      margin-right: 15px;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      width: fit-content;
+      min-width: 160px;
+      max-width: 250px;
     }
 
     .website-container.disabled {
@@ -347,6 +352,21 @@
 
     .tab-panel.active {
       display: block;
+    }
+
+    #websitesContainer {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      width: 100%;
+      padding: 5px 0;
+    }
+
+    .history-controls {
+      justify-content: flex-start;
+      align-items: center;
     }
   </style>
 </head>
